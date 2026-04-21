@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Letter</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 700px;
+            width: 100%;
+            perspective: 1000px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3),
+                        0 0 40px rgba(255, 105, 180, 0.2),
+                        0 0 80px rgba(138, 43, 226, 0.1);
+            backdrop-filter: blur(10px);
+            animation: slideIn 0.8s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(255, 105, 180, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(20px, -20px); }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .heart {
+            font-size: 60px;
+            animation: heartBeat 1.5s ease-in-out infinite;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1.2); }
+            75% { transform: scale(1.1); }
+        }
+
+        h1 {
+            font-size: 48px;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 50%, #f8b195 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: #764ba2;
+            font-size: 16px;
+            font-weight: 500;
+            letter-spacing: 2px;
+        }
+
+        .message-section {
+            position: relative;
+            z-index: 1;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #667eea;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e0d5ff;
+            border-radius: 15px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.8);
+            margin-bottom: 20px;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #ff6b9d;
+            box-shadow: 0 0 20px rgba(255, 107, 157, 0.3);
+            background: rgba(255, 255, 255, 1);
+            transform: translateY(-2px);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 150px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .color-picker-section {
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .color-options {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .color-btn {
+            width: 50px;
+            height: 50px;
+            border: 3px solid transparent;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .color-btn:hover {
+            transform: scale(1.15);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .color-btn.active {
+            border-color: #333;
+            transform: scale(1.2);
+        }
+
+        .btn-send {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.4);
+        }
+
+        .btn-send:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.6);
+        }
+
+        .btn-send:active {
+            transform: translateY(-1px);
+        }
+
+        .preview {
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(255, 107, 157, 0.1) 0%, rgba(244, 143, 177, 0.1) 100%);
+            border-radius: 20px;
+            border: 2px solid #e0d5ff;
+            position: relative;
+            z-index: 1;
+            display: none;
+        }
+
+        .preview.active {
+            display: block;
+            animation: previewIn 0.5s ease-out;
+        }
+
+        @keyframes previewIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .preview-title {
+            color: #764ba2;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .preview-content {
+            font-size: 18px;
+            line-height: 1.8;
+            word-wrap: break-word;
+        }
+
+        .preview-name {
+            font-weight: 600;
+            color: #ff6b9d;
+            margin-bottom: 15px;
+        }
+
+        .preview-message {
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.8;
+            font-family: 'Georgia', serif;
+        }
+
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            font-size: 30px;
+            opacity: 0;
+        }
+
+        @keyframes confettiFall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .emoji-float {
+            position: fixed;
+            pointer-events: none;
+            font-size: 40px;
+            animation: emojiFall 3s ease-in forwards;
+        }
+
+        @keyframes emojiFall {
+            from {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            to {
+                transform: translateY(600px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            .heart {
+                font-size: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <div class="heart">💕</div>
+                <h1>Love Letter</h1>
+                <p class="subtitle">Express Your Feelings</p>
+            </div>
+
+            <div class="message-section">
+                <label for="recipientName">To (Name)</label>
+                <input type="text" id="recipientName" placeholder="Enter their name...">
+            </div>
+
+            <div class="message-section">
+                <label for="message">Your Message</label>
+                <textarea id="message" placeholder="Write your heartfelt message here...">আমার জীবনে তুমি এসে যে আলো ছড়িয়ে দিয়েছো, তা কখনো শেষ হবে না।
+
+তোমার হাসি আমার সবচেয়ে বড় পুরস্কার, তোমার ভালোবাসা আমার শক্তি।
+
+প্রতিটি মুহূর্ত তোমার সাথে কাটানো আমার জীবনের সবচেয়ে সুন্দর স্মৃতি।
+
+তুমি শুধু একটি নাম নও, তুমি আমার সমস্ত স্বপ্নের কেন্দ্র, আমার হৃদয়ের খাঁটি সোনা।
+
+চিরকাল তোমাকে ভালোবাসব, প্রতিটি দিন, প্রতিটি মুহূর্তে। ইতি তোমার রনি।</textarea>
+            </div>
+
+            <div class="color-picker-section">
+                <label>Choose a Theme Color</label>
+                <div class="color-options">
+                    <button class="color-btn active" style="background: linear-gradient(135deg, #ff6b9d, #c44569);" data-color="pink"></button>
+                    <button class="color-btn" style="background: linear-gradient(135deg, #667eea, #764ba2);" data-color="purple"></button>
+                    <button class="color-btn" style="background: linear-gradient(135deg, #f093fb, #f5576c);" data-color="magenta"></button>
+                    <button class="color-btn" style="background: linear-gradient(135deg, #4facfe, #00f2fe);" data-color="cyan"></button>
+                    <button class="color-btn" style="background: linear-gradient(135deg, #fa709a, #fee140);" data-color="orange"></button>
+                </div>
+            </div>
+
+            <button class="btn-send" onclick="sendLove()">💌 Send Love</button>
+
+            <div class="preview" id="preview">
+                <div class="preview-title">💌 Love Letter Preview</div>
+                <div class="preview-name" id="previewName"></div>
+                <div class="preview-message" id="previewMessage"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedColor = 'pink';
+
+        document.querySelectorAll('.color-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                selectedColor = this.dataset.color;
+            });
+        });
+
+        function sendLove() {
+            const recipientName = document.getElementById('recipientName').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            if (!recipientName || !message) {
+                alert('Please fill in both name and message!');
+                return;
+            }
+
+            document.getElementById('previewName').textContent = `Dear ${recipientName},`;
+            document.getElementById('previewMessage').textContent = message;
+            document.getElementById('preview').classList.add('active');
+
+            createConfetti();
+            playHeartAnimation();
+        }
+
+        function createConfetti() {
+            const emojis = ['💕', '💖', '💗', '💝', '💞', '✨', '🌹', '⭐'];
+            
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const emoji = emojis[Math.floor(Math.random() * emojis.length)];
+                    const confetti = document.createElement('div');
+                    confetti.classList.add('emoji-float');
+                    confetti.textContent = emoji;
+                    confetti.style.left = Math.random() * window.innerWidth + 'px';
+                    confetti.style.top = '-50px';
+                    document.body.appendChild(confetti);
+
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 50);
+            }
+        }
+
+        function playHeartAnimation() {
+            const heart = document.querySelector('.heart');
+            heart.style.animation = 'none';
+            setTimeout(() => {
+                heart.style.animation = 'heartBeat 1.5s ease-in-out infinite';
+            }, 10);
+        }
+    </script>
+</body>
+</html>
